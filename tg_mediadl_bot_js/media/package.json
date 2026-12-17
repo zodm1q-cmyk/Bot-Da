@@ -1,0 +1,8 @@
+{
+  "name": "media-downloader-container",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "form-data": "4.0.4"
+  }
+}

@@ -1,0 +1,17 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+.wrangler
+.env
+.dev.vars
+*.log
+*.zip
+backup-*.sql
+/README.md
+/tests
+/migrations
+/src
+/package.json
+/package-lock.json
+/wrangler.jsonc

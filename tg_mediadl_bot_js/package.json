@@ -1,0 +1,18 @@
+{
+  "name": "telegram-media-downloader-cloudflare",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "dev": "wrangler dev --remote",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute media-bot-db --local --file=./migrations/0001_init.sql",
+    "db:init:remote": "wrangler d1 execute media-bot-db --remote --file=./migrations/0001_init.sql",
+    "test": "node --test",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "4.175.0"
+  }
+}

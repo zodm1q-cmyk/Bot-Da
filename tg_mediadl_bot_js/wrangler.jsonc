@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "telegram-media-downloader",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "vars": {
+    "MAX_VIDEO_MB": "47",
+    "MAX_ACTIVE_DOWNLOADS": "2",
+    "MEDIA_INSTANCE_IDLE_MINUTES": "10"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "media-bot-db",
+      "database_id": "PASTE_D1_DATABASE_ID_HERE"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "MEDIA_CONTAINER", "class_name": "MediaContainer" }
+    ]
+  },
+  "containers": [
+    {
+      "class_name": "MediaContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": { "dockerfile": "./media/Dockerfile", "build_context": "." }
+      }
+    }
+  ],
+  "exports": {
+    "MediaContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "triggers": {
+    "crons": ["* * * * *"]
+  }
+}
